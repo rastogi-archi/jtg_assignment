@@ -1,0 +1,1078 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* font-family: 'Roboto'; */
+    background-color: #f5f5f5;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    height: 80px;
+    background-color: #1AC073;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 50px;
+}
+
+.logo {
+    font-size: 32px;
+    color: white;
+    font-family: "Squada One", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+#button1,
+#button2 {
+    width: 20px;
+    height: 20px;
+    border: none;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #1AC073;
+}
+
+#button1 {
+    background-image: url("./assets/Card.png");
+}
+
+#button2 {
+    background-image: url("./assets/Cart.png");
+}
+
+.navbar ul {
+    font-family: 'Roboto';
+    font-weight: 400;
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    color: white;
+    font-size: 16px;
+}
+
+.navbar ul li {
+    cursor: pointer;
+}
+
+.navbar ul li:hover {
+    opacity: 0.8;
+}
+
+/* ================= HERO ================= */
+
+.hero-section {
+    min-height: 600px;
+    background-color: #1AC073;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 100px;
+    gap: 108px;
+    margin-bottom: 105px;
+}
+
+.left {
+    Width: 534px;
+    Height: 317px;
+    font-family: 'Roboto';
+}
+
+.left h1 {
+    color: white;
+    font-size: 70px;
+    font-weight: 400;
+    line-height: 100%;
+    margin-bottom: 32px;
+}
+
+.left p {
+    width: 441px;
+    height: 40px;
+    font-size: 18px;
+    color: white;
+    font-weight: 400;
+    line-height: 20px;
+    margin-bottom: 40px;
+}
+
+.search-container {
+    display: flex;
+}
+
+.search-bar {
+    width: 286px;
+    height: 58px;
+    border-radius: 10px 0 0 10px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-bar::placeholder {
+    color: #999;
+    font-family: 'Roboto';
+}
+
+.search-button {
+    width: 112px;
+    height: 58px;
+    border-radius: 0 10px 10px 0;
+    border: none;
+    background-color: #F3BA00;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background-color: #ff9f00;
+}
+
+.right {
+    width: 521.63px;
+    height: 525px;
+    background: url("./assets/cuate.png") no-repeat center / contain;
+    flex-shrink: 0;
+}
+
+/* ================= PRODUCTS ================= */
+
+.container {
+    max-width: 1180px;
+    max-height: 1068px;
+    margin: 60px auto;
+    padding: 0 20px;
+    /* margin-bottom: 123px; */
+}
+
+.container h2 {
+    font-size: 40px;
+    font-family: 'Roboto';
+    line-height: 24px;
+    font-weight: 800;
+    margin-bottom: 63px;
+    color: #000;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.carousel-header h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #1B1C21;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 277px;
+    min-height: 337px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Hover animation ONLY for Home Kitchen */
+.products-grid .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+/* ================= IMAGE ================= */
+
+.product-image {
+    position: relative;
+    height: 250px;
+    background: #eee;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discount-badge {
+    width: 32px;
+    height: 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #FFB800;
+    font-family: 'Roboto';
+    color: #1B1C21;
+    padding: 5px;
+    border-radius: 10px 0 0 0;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+/* ================= INFO ================= */
+
+.product-info {
+    padding: 18px;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-family: 'Roboto';
+    font-weight: 400;
+    line-height: 20px;
+    color: #1B1C21;
+}
+
+.product-price {
+    font-family: 'Roboto';
+    line-height: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #1B1C21;
+}
+
+/* ================= FOOTER ================= */
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating-container,
+.rating-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #1B1C21;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rating-badge {
+    background: #F7F8FA;
+    border-radius: 5px;
+    padding: 4px;
+    width: Hug(45px);
+    height: Hug(20px);
+}
+
+.rating-text {
+    color: #1B1C21;
+    font-family: 'Roboto';
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 20px;
+}
+
+.delivery-time-container {
+    background: #BEBEBE;
+    padding: 4px;
+    border-radius: 5px;
+    height: 100%;
+}
+
+.delivery-time {
+    background: #F7F8FA;
+    font-family: 'Roboto';
+    color: #1B1C21;
+    padding: 4px;
+    border-radius: 5px;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+.add-button {
+    width: 22px;
+    height: 20px;
+    border-radius: 5px;
+    background: #F3BA00;
+    border: none;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-button span {
+    font-size: 28px;
+    font-weight: 400
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* ================= BUTTONS ================= */
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #FFB800;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+}
+
+/* ================= PLACEHOLDER ================= */
+
+.placeholder-image {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #c1c9ee, #764ba2);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ================= CAROUSEL ================= */
+
+.carousel-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    /* margin-top: 123px; */
+}
+
+.carousel-header h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.carousel-container {
+    position: relative;
+    padding: 0 80px;
+}
+
+.carousel-wrapper {
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 30px;
+    transition: none;
+}
+
+/* Disable hover animation in carousel */
+.carousel-section .product-card {
+    transition: none;
+}
+
+.carousel-section .product-card:hover {
+    transform: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Carousel Buttons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1AC073;
+    color: white;
+    font-size: 22px;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(26, 192, 115, 0.3);
+}
+
+.carousel-btn:hover {
+    background: #159c5b;
+}
+
+.carousel-btn.prev {
+    left: 0;
+}
+
+.carousel-btn.next {
+    right: 0;
+}
+
+/* Disable button animation in carousel */
+.carousel-section .icon-btn:hover {
+    background: #FFB800;
+}
+
+/* ================= REQUEST BUTTON ================= */
+
+.request-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.request-button {
+    margin-top: 16px;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #1AC073;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.request-button:hover {
+    background-color: #159c5b;
+}
+
+/* ================= VIDEO SECTION ================= */
+
+.video-section {
+    background-color: #ffffff;
+    padding-top: 90px;
+}
+
+/* ---------- TEXT ---------- */
+
+.video-text {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 70px;
+    padding: 0 20px;
+}
+
+.video-text h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1f2640;
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+.video-text p {
+    font-size: 14px;
+    color: #7a7a7a;
+    line-height: 1.6;
+}
+
+/* ---------- GREEN AREA ---------- */
+
+.video-green-area {
+    background-color: #C7EACC;
+    padding-top: 160px;
+    padding-bottom: 90px;
+}
+
+/* ---------- VIDEO ---------- */
+
+.video-wrapper {
+    position: relative;
+    max-width: 760px;
+    margin: -120px auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.video-wrapper video {
+    width: 100%;
+    display: block;
+}
+
+/* Dark overlay */
+.video-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- PLAY BUTTON ---------- */
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #1ac073;
+    color: white;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+    transition: background-color 0.3s ease;
+}
+
+.play-btn:hover {
+    background-color: #159c5b;
+}
+
+/* ================= QUESTION SECTION ================= */
+
+.question-section {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+/* ---------- LEFT ---------- */
+
+.question-left {
+    flex: 1;
+}
+
+.question-left h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1f2640;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.question-left p {
+    font-size: 14px;
+    color: #7a7a7a;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* ---------- FORM ---------- */
+
+.question-left form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+/* Inputs & textarea */
+.question-left input,
+.question-left textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    font-size: 14px;
+    outline: none;
+    background-color: #fff;
+    font-family: 'Roboto';
+}
+
+.question-left textarea {
+    resize: none;
+    height: 120px;
+}
+
+/* Focus */
+.question-left input:focus,
+.question-left textarea:focus {
+    border-color: #1ac073;
+}
+
+/* Submit button */
+.question-left button {
+    width: 160px;
+    padding: 14px;
+    background-color: #1ac073;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.question-left button:hover {
+    background-color: #159c5b;
+}
+
+/* ---------- RIGHT ---------- */
+
+.question-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("./assets/Food_delivery.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 400px;
+    min-width: 400px;
+}
+
+/* ================= FOOTER SECTION ================= */
+
+.footer {
+    background-color: #1ac073;
+    color: white;
+    font-size: 14px;
+    padding: 20px 60px;
+}
+
+/* Main row */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Logo */
+.footer-logo {
+    font-weight: 600;
+    font-size: 18px;
+    font-family: "Squada One", cursive;
+}
+
+/* Menu */
+.footer ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.footer ul li {
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.footer ul li:hover {
+    opacity: 0.8;
+}
+
+/* Social icons */
+.footer-socials {
+    display: flex;
+    gap: 16px;
+}
+
+.fb-button,
+.insta-button {
+    width: 24px;
+    height: 24px;
+    border: none;
+    cursor: pointer;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    transition: opacity 0.3s;
+}
+
+.fb-button:hover,
+.insta-button:hover {
+    opacity: 0.8;
+}
+
+.fb-button {
+    background-image: url("./assets/fb.png");
+}
+
+.insta-button {
+    background-image: url("./assets/insta.png");
+}
+
+/* Divider line */
+.footer-line {
+    margin-top: 16px;
+    height: 1px;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+    .hero-section {
+        padding: 40px 50px;
+    }
+
+    .left h1 {
+        font-size: 52px;
+    }
+
+    .right {
+        width: 400px;
+        height: 400px;
+    }
+
+    .carousel-container {
+        padding: 0 70px;
+    }
+
+    .carousel-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .container h2,
+    .carousel-header h2 {
+        font-size: 36px;
+    }
+
+    .question-section {
+        gap: 40px;
+    }
+
+    .question-right {
+        min-width: 350px;
+        height: 350px;
+    }
+}
+
+/* Mobile Landscape & Small Tablet (600px - 768px) */
+@media (max-width: 768px) {
+    .navbar {
+        height: auto;
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        gap: 20px;
+        font-size: 14px;
+    }
+
+    .logo {
+        font-family: "Squada One", cursive;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 28px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .left {
+        max-width: 100%;
+    }
+
+    .left h1 {
+        font-size: 40px;
+    }
+
+    .left p {
+        font-size: 15px;
+    }
+
+    .search-container {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .search-bar {
+        width: 100%;
+        max-width: 398px;
+        border-radius: 6px 6px 0 0;
+    }
+
+    .search-button {
+        width: 100%;
+        max-width: 398px;
+        border-radius: 0 0 6px 6px;
+    }
+
+    .right {
+        width: 300px;
+        height: 300px;
+        margin-top: 30px;
+    }
+
+    .container {
+        margin: 40px auto;
+        margin-bottom: 60px;
+    }
+
+    .container h2,
+    .carousel-header h2 {
+        font-size: 32px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .carousel-section {
+        margin: 40px auto;
+    }
+
+    .carousel-container {
+        padding: 0 60px;
+    }
+
+    .carousel-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    .product-card {
+        min-width: 240px;
+    }
+
+    .carousel-track {
+        gap: 20px;
+    }
+
+    .request-button {
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+
+    .video-section {
+        padding-top: 60px;
+    }
+
+    .video-text h2 {
+        font-size: 28px;
+    }
+
+    .video-text p {
+        font-size: 13px;
+    }
+
+    .video-green-area {
+        padding-top: 120px;
+        padding-bottom: 60px;
+    }
+
+    .video-wrapper {
+        margin-top: -90px;
+        max-width: 90%;
+    }
+
+    .play-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+    }
+
+    .question-section {
+        flex-direction: column;
+        text-align: center;
+        margin: 60px auto;
+        gap: 40px;
+    }
+
+    .question-left h2 {
+        font-size: 24px;
+    }
+
+    .input-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .question-left button {
+        margin: 0 auto;
+    }
+
+    .question-right {
+        min-width: 280px;
+        height: 280px;
+    }
+
+    .footer {
+        padding: 20px 30px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .footer ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* Mobile Portrait (up to 480px) */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .logo {
+        font-family: "Squada One", cursive;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 24px;
+    }
+
+    #button1,
+    #button2 {
+        width: 20px;
+        height: 20px;
+    }
+
+    .left h1 {
+        font-size: 32px;
+    }
+
+    .left p {
+        font-size: 14px;
+    }
+
+    .right {
+        width: 250px;
+        height: 250px;
+    }
+
+    .container h2,
+    .carousel-header h2 {
+        font-size: 28px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .carousel-container {
+        padding: 0 50px;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .product-card {
+        min-width: 100%;
+    }
+
+    .video-text h2 {
+        font-size: 24px;
+    }
+
+    .video-wrapper {
+        border-radius: 12px;
+    }
+
+    .play-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .question-left h2 {
+        font-size: 22px;
+    }
+
+    .question-left input,
+    .question-left textarea,
+    .question-left button {
+        font-size: 13px;
+    }
+
+    .question-right {
+        min-width: 220px;
+        height: 220px;
+    }
+
+    .footer {
+        padding: 15px 20px;
+    }
+
+    .footer-logo {
+        font-size: 16px;
+    }
+
+    .footer ul {
+        gap: 10px;
+        font-size: 13px;
+    }
+}
+
+/* Extra Small Devices (up to 360px) */
+@media (max-width: 360px) {
+    .left h1 {
+        font-size: 28px;
+    }
+
+    .container h2,
+    .carousel-header h2 {
+        font-size: 24px;
+    }
+
+    .carousel-container {
+        padding: 0 45px;
+    }
+
+    .video-text h2 {
+        font-size: 22px;
+    }
+
+    .question-left h2 {
+        font-size: 20px;
+    }
+}

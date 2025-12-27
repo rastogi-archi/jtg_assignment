@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Squada+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./jtg.css">
+</head>
+
+<body>
+    <div>
+        <nav class="navbar">
+            <div class="logo">JTGeats</div>
+            <ul>
+                <li>Home</li>
+                <li>About</li>
+                <li>Menu</li>
+                <li>Blog</li>
+                <li>Contact</li>
+            </ul>
+            <div>
+                <button id="button1"></button>
+                <button id="button2"></button>
+            </div>
+
+        </nav>
+        <header class="hero-section">
+            <div class="left">
+                <h1>Authentic Home food in India</h1>
+                <p>JTGeats is a courier service in which authentic home cook food is delivered to a customer.</p>
+                <div class="search-container">
+                    <input type="search" class="search-bar" placeholder="Search food you love">
+                    <button class="search-button">Search</button>
+                </div>
+            </div>
+            <div class="right">
+            </div>
+        </header>
+    </div>
+
+    <!-- Home kitchen -->
+
+    <div class="container">
+        <h2>Home Kitchen</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Popular Items -->
+
+    <div class="carousel-section">
+        <div class="carousel-header">
+            <h2>Popular Items</h2>
+        </div>
+
+        <div class="carousel-container">
+            <button class="carousel-btn prev" id="prevBtn">◀</button>
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack"></div>
+            </div>
+            <button class="carousel-btn next" id="nextBtn">▶</button>
+        </div>
+    </div>
+
+    <!-- request section -->
+
+    <div class="request-section">
+        <button class="request-button">Request a Dish</button>
+    </div>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="video-text">
+            <h2>
+                We are providing best<br>
+                home cooked food delivery service.
+            </h2>
+            <p>
+                Away from home and craving the tasty homemade recipes?<br>
+                Choose from a selection of our delicious home cooked dishes
+            </p>
+        </div>
+
+        <div class="video-green-area">
+            <div class="video-wrapper">
+                <video src="./assets/video_veggie.mp4"></video>
+                <button class="play-btn">▶</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- question section -->
+
+    <div class="question-section">
+        <div class="question-left">
+            <h2>Do you have a question<br>or want to become a seller?</h2>
+            <p>Fill this form and our manager will contact you next 48 hours.</p>
+
+            <form>
+                <div class="input-row">
+                    <input type="text" placeholder="Your Name">
+                    <input type="email" placeholder="Your e-mail">
+                </div>
+
+                <textarea placeholder="Your message"></textarea>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <div class="question-right">
+        </div>
+    </div>
+
+    <!-- footer section -->
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">JTGeats</div>
+
+            <ul>
+                <li>Home</li>
+                <li>About</li>
+                <li>Menu</li>
+                <li>Blog</li>
+                <li>Contact</li>
+            </ul>
+
+            <div class="footer-socials">
+                <button class="fb-button"></button>
+                <button class="insta-button"></button>
+            </div>
+        </div>
+
+        <div class="footer-line"></div>
+    </footer>
+
+    <script type="module" src="./jtg.js"></script>
+</body>
+
+</html>
