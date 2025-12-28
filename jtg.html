@@ -7,6 +7,7 @@
     <title>Document</title>
     <link href="https://fonts.googleapis.com/css2?family=Squada+One&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./jtg.css">
 </head>
 
@@ -67,7 +68,39 @@
     <!-- request section -->
 
     <div class="request-section">
-        <button class="request-button">Request a Dish</button>
+        <button class="request-button" id="requestDishBtn">Request a Dish</button>
+    </div>
+
+    <!-- Request Dish Modal -->
+    <div class="modal" id="requestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Request a Dish</h2>
+                <button class="modal-close" id="modalCloseBtn">×</button>
+            </div>
+            <form class="modal-form" id="requestForm">
+                <div class="form-group">
+                    <label for="dishName">Dish Name</label>
+                    <input type="text" id="dishName" placeholder="Enter dish name" required>
+                </div>
+                <div class="form-group">
+                    <label for="dishDescription">Description</label>
+                    <textarea id="dishDescription" placeholder="Describe the dish" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="yourName">Your Name</label>
+                    <input type="text" id="yourName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="yourEmail">Your Email</label>
+                    <input type="email" id="yourEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="modal-btn cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="modal-btn submit-btn">Submit Request</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- Video Section -->
@@ -95,7 +128,7 @@
 
     <div class="question-section">
         <div class="question-left">
-            <h2>Do you have a question<br>or want to become a seller?</h2>
+            <h2>Do you have a question or want to become a seller?</h2>
             <p>Fill this form and our manager will contact you next 48 hours.</p>
 
             <form>
@@ -110,8 +143,7 @@
             </form>
         </div>
 
-        <div class="question-right">
-        </div>
+        <div class="question-right"></div>
     </div>
 
     <!-- footer section -->

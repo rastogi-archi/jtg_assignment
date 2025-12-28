@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProducts();
     renderCarousel();
     setupCarouselControls();
+    setupVideoControls();
 });
 
 /* ---------------- HOME KITCHEN ---------------- */
@@ -79,9 +80,23 @@ function renderCarousel() {
 
     const finalList = [...headClones, ...products, ...tailClones];
 
-    finalList.forEach(product => {
+    finalList.forEach((product, index) => {
         const card = document.createElement('div');
         card.className = 'product-card';
+        card.dataset.cardIndex = index;
+
+        // Determine rating and time based on product
+        let rating = "4.7";
+        let time = "50-79 min";
+        if (product.name === "Tandoori Chicken") {
+            rating = "4.3";
+            time = "15-29 min";
+        } else if (product.name === "Chilli Chicken") {
+            rating = "4.1";
+            time = "30-40 min";
+        }
+
+        const isMiddleCard = index === itemsPerView + 1;
 
         card.innerHTML = `
             <div class="product-image">
@@ -94,11 +109,23 @@ function renderCarousel() {
                     <span class="product-price">₹${product.price}</span>
                 </div>
                 <div class="product-footer">
-                    <span>★ 4.7 | 50-79 min</span>
-                    <div class="action-buttons">
-                        <button class="icon-btn">−</button>
-                        <button class="icon-btn">+</button>
+                    <div class="rating-container">
+                        <div class="rating-badge">
+                            <span class="rating-text"><img src="./assets/star.png" alt="Star" class="star"> ${rating}</span>
+                        </div>
+                        <div class="delivery-time-container">
+                            <span class="delivery-time">${time}</span>
+                        </div>
                     </div>
+                    ${isMiddleCard ?
+                `<div class="quantity-controls">
+                            <button class="quantity-btn minus">-</button>
+                            <span class="quantity">1</span>
+                            <button class="quantity-btn plus">+</button>
+                        </div>`
+                :
+                `<button class="add-button"><span>+</span></button>`
+            }
                 </div>
             </div>
         `;
@@ -109,6 +136,7 @@ function renderCarousel() {
     /* ---- Start from real first item ---- */
     currentIndex = itemsPerView;
     setTranslate(false);
+    updateMiddleCardControls();
 }
 
 function setTranslate(animate = true) {
@@ -141,7 +169,44 @@ function moveCarousel(direction) {
         }
 
         isTransitioning = false;
+        updateMiddleCardControls();
     }, 460);
+}
+
+function updateMiddleCardControls() {
+    const track = document.getElementById('carouselTrack');
+    if (!track) return;
+
+    const cards = track.querySelectorAll('.product-card');
+    const middleIndex = currentIndex + 1;
+
+    cards.forEach((card, index) => {
+        const footer = card.querySelector('.product-footer');
+        const existingQuantity = footer.querySelector('.quantity-controls');
+        const existingAdd = footer.querySelector('.add-button');
+
+        if (index === middleIndex) {
+            // This should be the middle card with quantity controls
+            if (!existingQuantity && existingAdd) {
+                existingAdd.remove();
+                const quantityHTML = `
+                    <div class="quantity-controls">
+                        <button class="quantity-btn minus">-</button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                `;
+                footer.insertAdjacentHTML('beforeend', quantityHTML);
+            }
+        } else {
+            // This should be a regular card with add button
+            if (existingQuantity && !existingAdd) {
+                existingQuantity.remove();
+                const addButtonHTML = `<button class="add-button"><span>+</span></button>`;
+                footer.insertAdjacentHTML('beforeend', addButtonHTML);
+            }
+        }
+    });
 }
 
 /* ---- Buttons ---- */
@@ -180,10 +245,80 @@ function removeItem(productId) {
 }
 
 
-const playBtn = document.querySelector(".play-btn");
-const video = document.querySelector(".video-wrapper video");
+/* ================= VIDEO PLAY / PAUSE ================= */
 
-playBtn.addEventListener("click", () => {
-    video.play();
-    playBtn.style.display = "none";
+function setupVideoControls() {
+    const playBtn = document.querySelector(".play-btn");
+    const video = document.querySelector(".video-wrapper video");
+    const videoWrapper = document.querySelector(".video-wrapper");
+
+    if (!playBtn || !video || !videoWrapper) return;
+
+    function toggleVideo() {
+        if (video.paused) {
+            video.play();
+            playBtn.style.display = "none";
+            videoWrapper.classList.add("playing");
+        } else {
+            video.pause();
+            playBtn.style.display = "flex";
+            videoWrapper.classList.remove("playing");
+        }
+    }
+
+    /* Click on play button */
+    playBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleVideo();
+    });
+
+    /* Click on video */
+    video.addEventListener("click", toggleVideo);
+
+    /* When video ends */
+    video.addEventListener("ended", () => {
+        playBtn.style.display = "flex";
+        videoWrapper.classList.remove("playing");
+    });
+}
+
+
+/* ================= REQUEST DISH MODAL ================= */
+
+const requestDishBtn = document.getElementById('requestDishBtn');
+const requestModal = document.getElementById('requestModal');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+const requestForm = document.getElementById('requestForm');
+
+// Open modal
+requestDishBtn.addEventListener('click', () => {
+    requestModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+});
+
+// Close modal function
+function closeModal() {
+    requestModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    requestForm.reset();
+}
+
+// Close on X button
+modalCloseBtn.addEventListener('click', closeModal);
+
+// Close on Cancel button
+cancelBtn.addEventListener('click', closeModal);
+
+// Close on form submit
+requestForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    closeModal();
+});
+
+// Close on outside click
+requestModal.addEventListener('click', (e) => {
+    if (e.target === requestModal) {
+        closeModal();
+    }
 });
